@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Ichchha 💗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ overflow:hidden;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#fff0f6,#f8d5e8,#e9dafa);
+ color:#a04478;
+}
+.screen{
+ min-height:100svh;width:100%;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+}
+.hidden{display:none!important}
+h1{font-size:clamp(36px,10vw,52px)}
+p{margin:15px;font-size:17px}
+input{
+ padding:14px;border-radius:30px;
+ border:1px solid #e9a4c7;
+ background:#fff;width:230px;text-align:center;
+ font-size:17px;outline:none
+}
+button{
+ border:0;border-radius:30px;
+ background:#e978ae;color:white;
+ padding:14px 28px;margin-top:18px;
+ font-size:16px;cursor:pointer
+}
+.egg{
+ width:150px;height:210px;
+ border-radius:50% 50% 45% 45%;
+ background:linear-gradient(100deg,#fff,#fff0f5,#fff);
+ box-shadow:0 12px 35px #d783ad66;
+ display:flex;align-items:center;
+ justify-content:center;
+ font-size:65px;position:relative;
+ animation:bounce 2s infinite;
+ cursor:pointer;
+}
+.egg:after{
+ content:"KINDER JOY";
+ position:absolute;top:48%;
+ font:bold 13px Arial;color:#d94c88;
+ background:#fff0f5;padding:5px;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-13px) rotate(3deg)}
+}
+.glow{text-shadow:0 0 15px white,0 0 30px #ed9cc6}
+.heart{
+ position:absolute;bottom:-30px;
+ animation:float 7s linear forwards;
+ pointer-events:none
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.pop{animation:pop 1s ease both}
+@keyframes pop{
+ from{opacity:0;transform:scale(.4)}
+ to{opacity:1;transform:scale(1)}
+}
+#eggTop{
+ width:145px;height:105px;
+ border-radius:100px 100px 10px 10px;
+ background:#fff;
+ border-bottom:4px solid #f3c2dc;
+ transition:transform 1s;
+}
+#eggBottom{
+ width:145px;height:105px;
+ border-radius:10px 10px 100px 100px;
+ background:#fff0f6;
+ transition:transform 1s;
+}
+.open #eggTop{transform:translateY(-90px) rotate(-18deg)}
+.open #eggBottom{transform:translateY(90px) rotate(18deg)}
+#message img {
+  opacity: 0;
+  animation: photoReveal 1.2s ease forwards;
+  box-shadow: 0 8px 25px #0002;
+}
+
+#message img:nth-of-type(1) { animation-delay: 0.5s; }
+#message img:nth-of-type(2) { animation-delay: 1.5s; }
+#message img:nth-of-type(3) { animation-delay: 2.5s; }
+
+@keyframes photoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.cake {
+  font-size: 75px;
+  margin: 20px;
+  animation: cakePop 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes cakePop {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-12px) scale(1.08); }
+}
+
+.age {
+  font-size: 30px;
+  color: #d85b91;
+  font-weight: bold;
+  animation: photoReveal 1.5s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<section class="screen" id="lock">
+ <div style="font-size:55px">🦋</div>
+ <h1 class="glow">Hey Nagin!</h1>
+ <p>Ek secret hai tere liye 💗</p>
+ <p>Hint: Tera sabse ganda nickname 🤭</p>
+ <input id="pass" type="password" placeholder="Enter password">
+ <button onclick="unlock()">Unlock 💗</button>
+ <p id="error"></p>
+</section>
+
+<section class="screen hidden" id="birthday">
+ <h1 class="glow">A little surprise!</h1>
+ <p>Tap the egg to open your gift 🎀</p>
+ <div class="egg" onclick="openEgg()">🥚</div>
+</section>
+
+<section class="screen hidden" id="reveal">
+ <div id="egg" style="height:210px;position:relative">
+  <div id="eggTop"></div>
+  <div id="eggBottom"></div>
+ </div>
+ <div id="message" class="hidden">
+  <div style="font-size:65px">🎂</div>
+  <h1 class="glow pop">Happiest 17th</h1>
+  <h1 class="pop">Ichchha 💗</h1>
+  <p>A little surprise, made just for you.</p>
+  <p>— Your Sarp Mitrr 🐍</p>
+  <div style="margin-top:25px;">
+  <h2>Little memories 💗</h2>
+
+  <img src="../photo/photo1.jpeg"
+       style="width:85%;max-width:260px;border-radius:15px;margin:10px;">
+
+  <p>Some eyes hold a thousand stories...</p>
+
+  <img src="../photo/photo2.jpeg"
+       style="width:85%;max-width:260px;border-radius:15px;margin:10px;">
+
+  <p>And some memories stay forever ✨</p>
+
+  <img src="../photo/photo3.jpeg"
+       style="width:85%;max-width:260px;border-radius:15px;margin:10px;">
+
+  <p>One of my favourite memories ❤️</p>
+  <div style="margin-top:25px;">
+  <div class="cake">🎂</div>
+  <div class="age">17! 🎉</div>
+  <p>Make this year your happiest one! 💗</p>
+</div>
+</div>
+ </div>
+</section>
+
+<script>
+function unlock(){
+ if(document.getElementById("pass").value.toLowerCase().trim()==="nagin"){
+  lock.classList.add("hidden");
+  birthday.classList.remove("hidden");
+ }else{
+  error.innerText="Wrong password! Try again 🤭";
+ }
+}
+function openEgg(){
+ birthday.classList.add("hidden");
+ reveal.classList.remove("hidden");
+ egg.classList.add("open");
+ setTimeout(()=>{
+  message.classList.remove("hidden");
+  for(let i=0;i<25;i++)createHeart();
+ },1100);
+}
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerText=["💗","💕","✨","🦋"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(18+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+}
+setInterval(createHeart,600);
+</script>
+</body>
+</html>
